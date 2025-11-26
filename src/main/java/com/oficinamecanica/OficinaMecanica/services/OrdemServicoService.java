@@ -37,7 +37,7 @@ public class OrdemServicoService {
         Veiculo veiculo = veiculoRepository.findById(dto.cdVeiculo())
                 .orElseThrow(() -> new RuntimeException("Veículo não encontrado"));
 
-        Usuario mecanico = usuarioRepository.findById(dto.cdMecanico())
+        Usuario mecanico = usuarioRepository.findById(dto.cdUsuario())
                 .orElseThrow(() -> new RuntimeException("Mecânico não encontrado"));
 
         OrdemServico ordem = OrdemServico.builder()
@@ -223,6 +223,28 @@ public class OrdemServicoService {
                 item.getVlTotal()
         );
     }
+
+
+    //metodo para buscar
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     private OrdemServicoResponseDTO converterParaDTO(OrdemServico ordem) {

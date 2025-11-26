@@ -27,7 +27,7 @@ public interface OrdemServicoRepository extends JpaRepository<OrdemServico, Inte
     List<OrdemServico> findByVeiculo_CdVeiculo(Integer cdVeiculo);
 
     // Listar ordens de um mecânico
-    List<OrdemServico> findByMecanico_CdUsuario(Integer cdMecanico);
+    List<OrdemServico> findByMecanico_CdUsuario(Integer cdUsuario);
 
     // Listar orçamentos pendentes (aguardando aprovação)
     @Query("SELECT o FROM OrdemServico o WHERE o.tipoServico = 'ORCAMENTO' AND o.aprovado = false")
@@ -38,9 +38,9 @@ public interface OrdemServicoRepository extends JpaRepository<OrdemServico, Inte
     List<OrdemServico> findOrcamentosAprovados();
 
     // Listar ordens em andamento de um mecânico
-    @Query("SELECT o FROM OrdemServico o WHERE o.mecanico.cdUsuario = :cdMecanico " +
+    @Query("SELECT o FROM OrdemServico o WHERE o.mecanico.cdUsuario = :cdUsuario " +
            "AND o.statusOrdemServico = 'EM_ANDAMENTO'")
-    List<OrdemServico> findOrdensEmAndamentoPorMecanico(@Param("cdMecanico") Integer cdMecanico);
+    List<OrdemServico> findOrdensEmAndamentoPorMecanico(@Param("cdUsuario") Integer cdUsuario);
 
     // Listar ordens concluídas em um período
     @Query("SELECT o FROM OrdemServico o WHERE o.statusOrdemServico = 'CONCLUIDA' " +
@@ -59,10 +59,10 @@ public interface OrdemServicoRepository extends JpaRepository<OrdemServico, Inte
     OrdemServico findByIdWithItens(@Param("cdOrdemServico") Integer cdOrdemServico);
 
     // Produtividade por mecânico (quantidade de ordens concluídas)
-    @Query("SELECT COUNT(o) FROM OrdemServico o WHERE o.mecanico.cdUsuario = :cdMecanico " +
+    @Query("SELECT COUNT(o) FROM OrdemServico o WHERE o.mecanico.cdUsuario = :cdUsuario " +
            "AND o.statusOrdemServico = 'CONCLUIDA' " +
            "AND o.dataFechamento BETWEEN :dataInicio AND :dataFim")
-    Long countOrdensConcluidasPorMecanico(@Param("cdMecanico") Integer cdMecanico,
+    Long countOrdensConcluidasPorMecanico(@Param("cdUsuario") Integer cdUsuario,
                                           @Param("dataInicio") LocalDateTime dataInicio,
                                           @Param("dataFim") LocalDateTime dataFim);
 }

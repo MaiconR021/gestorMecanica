@@ -14,7 +14,7 @@ public record AgendamentoRequestDTO(
         Integer cdVeiculo,
 
         @NotNull(message = "Mecânico é obrigatório")
-        Integer cdMecanico,
+        Integer cdUsuario,
 
         @NotNull(message = "Horário é obrigatório")
         @Future(message = "Horário deve ser no futuro")

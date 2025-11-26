@@ -14,7 +14,7 @@ public record OrdemServicoRequestDTO(
         Integer cdVeiculo,
 
         @NotNull(message = "Mecânico é obrigatório")
-        Integer cdMecanico,
+        Integer cdUsuario,
 
         @NotNull(message = "Tipo de serviço é obrigatório")
         TipoServico tipoServico,

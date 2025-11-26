@@ -30,7 +30,7 @@ public class OrdemServico {
     private Veiculo veiculo;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "CDMECANICO", nullable = false)
+    @JoinColumn(name = "CDUSUARIO", nullable = false)
     private Usuario mecanico;
 
     @Enumerated(EnumType.STRING)

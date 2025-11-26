@@ -11,7 +11,7 @@ public record OrdemServicoResponseDTO(
         String nmCliente,
         Integer cdVeiculo,
         String placa,
-        Integer cdMecanico,
+        Integer cdUsuario,
         String nmMecanico,
         TipoServico tipoServico,
         StatusOrdemServico statusOrdemServico,

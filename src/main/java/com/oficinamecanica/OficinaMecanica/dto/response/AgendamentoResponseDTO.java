@@ -9,7 +9,7 @@ public record AgendamentoResponseDTO(
         String nmCliente,
         Integer cdVeiculo,
         String placa,
-        Integer cdMecanico,
+        Integer cdUsuario,
         String nmMecanico,
         LocalDateTime horario,
         StatusAgendamento status,

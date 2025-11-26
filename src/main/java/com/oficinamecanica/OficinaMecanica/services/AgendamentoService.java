@@ -36,11 +36,11 @@ public class AgendamentoService {
         Veiculo veiculo = veiculoRepository.findById(dto.cdVeiculo())
                 .orElseThrow(() -> new RuntimeException("Veículo não encontrado"));
 
-        Usuario mecanico = usuarioRepository.findById(dto.cdMecanico())
+        Usuario mecanico = usuarioRepository.findById(dto.cdUsuario())
                 .orElseThrow(() -> new RuntimeException("Mecânico não encontrado"));
 
         // Validar disponibilidade do mecânico
-        if (agendamentoRepository.existsAgendamentoNoHorario(dto.cdMecanico(), dto.horario())) {
+        if (agendamentoRepository.existsAgendamentoNoHorario(dto.cdUsuario(), dto.horario())) {
             throw new RuntimeException("Mecânico já possui agendamento neste horário");
         }
 
@@ -66,8 +66,8 @@ public class AgendamentoService {
     }
 
     @Transactional(readOnly = true)
-    public List<AgendamentoResponseDTO> listarPorMecanico(Integer cdMecanico) {
-        return agendamentoRepository.findByMecanico_CdUsuario(cdMecanico).stream()
+    public List<AgendamentoResponseDTO> listarPorMecanico(Integer cdUsuario) {
+        return agendamentoRepository.findByMecanico_CdUsuario(cdUsuario).stream()
                 .map(this::converterParaDTO)
                 .collect(Collectors.toList());
     }
@@ -86,7 +86,7 @@ public class AgendamentoService {
 
         // Validar disponibilidade se horário foi alterado
         if (!agendamento.getHorario().equals(dto.horario())) {
-            if (agendamentoRepository.existsAgendamentoNoHorario(dto.cdMecanico(), dto.horario())) {
+            if (agendamentoRepository.existsAgendamentoNoHorario(dto.cdUsuario(), dto.horario())) {
                 throw new RuntimeException("Mecânico já possui agendamento neste horário");
             }
             agendamento.setHorario(dto.horario());

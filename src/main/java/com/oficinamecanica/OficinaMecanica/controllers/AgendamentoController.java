@@ -23,7 +23,7 @@ public class AgendamentoController {
     private final AgendamentoService agendamentoService;
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'ATENDENTE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'ATENDENTE', 'MECANICO')")
     @Operation(summary = "Criar novo agendamento")
     public ResponseEntity<AgendamentoResponseDTO> criar(@Valid @RequestBody AgendamentoRequestDTO dto) {
         AgendamentoResponseDTO response = agendamentoService.criar(dto);
@@ -38,11 +38,11 @@ public class AgendamentoController {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/mecanico/{cdMecanico}")
+    @GetMapping("/mecanico/{cdUsuario}")
     @PreAuthorize("hasAnyRole('ADMIN', 'ATENDENTE', 'MECANICO')")
     @Operation(summary = "Listar agendamentos de um mecânico")
-    public ResponseEntity<List<AgendamentoResponseDTO>> listarPorMecanico(@PathVariable Integer cdMecanico) {
-        List<AgendamentoResponseDTO> response = agendamentoService.listarPorMecanico(cdMecanico);
+    public ResponseEntity<List<AgendamentoResponseDTO>> listarPorMecanico(@PathVariable Integer cdUsuario) {
+        List<AgendamentoResponseDTO> response = agendamentoService.listarPorMecanico(cdUsuario);
         return ResponseEntity.ok(response);
     }
 
