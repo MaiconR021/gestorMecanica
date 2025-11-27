@@ -30,11 +30,11 @@ public class Agendamento {
     @JoinColumn(name = "CDUSUARIO", nullable = false)
     private Usuario mecanico;
 
-    @Column(name = "DATAAGENDAMENTO", nullable = false)
+    @Column(name = "DATAAGENDAMENTO")
     private LocalDateTime dataAgendamento;
 
-    @Column(name = "HORARIO", nullable = false)
-    private LocalDateTime horario;
+    //@Column(name = "HORARIO", nullable = false)
+    //private LocalDateTime horario;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "STATUS", nullable = false, length = 20)
