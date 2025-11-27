@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.parameters.P;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -68,6 +69,15 @@ public class AgendamentoController {
     @Operation(summary = "Cancelar agendamento")
     public ResponseEntity<Void> cancelar(@PathVariable Integer id) {
         agendamentoService.cancelar(id);
+        return ResponseEntity.noContent().build();
+    }
+
+
+    @PatchMapping("/{id}/concluir")
+    @PreAuthorize("hasAnyRole('MECANICO')")
+    @Operation(summary = "Concluir agendamento")
+    public ResponseEntity<Void> concluir(@PathVariable Integer id){
+        agendamentoService.concluir(id);
         return ResponseEntity.noContent().build();
     }
 }

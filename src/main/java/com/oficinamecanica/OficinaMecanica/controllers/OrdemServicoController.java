@@ -67,12 +67,12 @@ public class OrdemServicoController {
     @PatchMapping("/{id}/concluir")
     @PreAuthorize("hasAnyRole('ADMIN', 'ATENDENTE', 'MECANICO')")
     @Operation(summary = "Concluir ordem de serviço e gerar faturamento")
-    public ResponseEntity<OrdemServicoResponseDTO> concluir(@PathVariable Integer id,
-                                                             @RequestBody Map<String, String> body) {
+    public ResponseEntity<OrdemServicoResponseDTO> concluir(@PathVariable Integer id, @RequestBody Map<String, String> body) {
         String formaPagamento = body.get("formaPagamento");
         OrdemServicoResponseDTO response = ordemServicoService.concluir(id, formaPagamento);
         return ResponseEntity.ok(response);
     }
+
 
     @PatchMapping("/{id}/cancelar")
     @PreAuthorize("hasAnyRole('ADMIN', 'ATENDENTE')")

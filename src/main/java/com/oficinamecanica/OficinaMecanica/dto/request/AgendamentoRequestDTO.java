@@ -18,7 +18,7 @@ public record AgendamentoRequestDTO(
 
         @NotNull(message = "Horário é obrigatório")
         @Future(message = "Horário deve ser no futuro")
-        LocalDateTime horario,
+        LocalDateTime dataAgendamento,
 
         @Size(max = 1000, message = "Observações deve ter no máximo 1000 caracteres")
         String observacoes,

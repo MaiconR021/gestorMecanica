@@ -39,8 +39,7 @@ public class AgendamentoService {
         Usuario mecanico = usuarioRepository.findById(dto.cdUsuario())
                 .orElseThrow(() -> new RuntimeException("Mecânico não encontrado"));
 
-        // Validar disponibilidade do mecânico
-        if (agendamentoRepository.existsAgendamentoNoHorario(dto.cdUsuario(), dto.horario())) {
+        if (agendamentoRepository.existsAgendamentoNoHorario(dto.cdUsuario(), dto.dataAgendamento())) {
             throw new RuntimeException("Mecânico já possui agendamento neste horário");
         }
 
@@ -48,7 +47,7 @@ public class AgendamentoService {
                 .cliente(cliente)
                 .veiculo(veiculo)
                 .mecanico(mecanico)
-                .horario(dto.horario())
+                .dataAgendamento(dto.dataAgendamento())
                 .observacoes(dto.observacoes())
                 .status(StatusAgendamento.AGENDADO)
                 .dataAgendamento(LocalDateTime.now())
@@ -65,6 +64,8 @@ public class AgendamentoService {
         return converterParaDTO(agendamento);
     }
 
+
+    //Importante
     @Transactional(readOnly = true)
     public List<AgendamentoResponseDTO> listarPorMecanico(Integer cdUsuario) {
         return agendamentoRepository.findByMecanico_CdUsuario(cdUsuario).stream()
@@ -84,14 +85,12 @@ public class AgendamentoService {
         Agendamento agendamento = agendamentoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Agendamento não encontrado"));
 
-        // Validar disponibilidade se horário foi alterado
-        if (!agendamento.getHorario().equals(dto.horario())) {
-            if (agendamentoRepository.existsAgendamentoNoHorario(dto.cdUsuario(), dto.horario())) {
+        if (!agendamento.getDataAgendamento().equals(dto.dataAgendamento())) {
+            if (agendamentoRepository.existsAgendamentoNoHorario(dto.cdUsuario(), dto.dataAgendamento())) {
                 throw new RuntimeException("Mecânico já possui agendamento neste horário");
             }
-            agendamento.setHorario(dto.horario());
+            agendamento.setDataAgendamento(dto.dataAgendamento());
         }
-
         agendamento.setObservacoes(dto.observacoes());
         agendamento.setStatus(dto.status());
 
@@ -107,6 +106,15 @@ public class AgendamentoService {
         agendamentoRepository.save(agendamento);
     }
 
+    @Transactional
+    public void concluir(Integer id){
+        Agendamento agendamento = agendamentoRepository.findById(id)
+                .orElseThrow(()->new  RuntimeException("Agendamento não encontrado"));
+        agendamento.setStatus(StatusAgendamento.CONCLUIDO);
+        agendamentoRepository.save(agendamento);
+    }
+
+
     private AgendamentoResponseDTO converterParaDTO(Agendamento agendamento) {
         return new AgendamentoResponseDTO(
                 agendamento.getCdAgendamento(),
@@ -116,7 +124,6 @@ public class AgendamentoService {
                 agendamento.getVeiculo().getPlaca(),
                 agendamento.getMecanico().getCdUsuario(),
                 agendamento.getMecanico().getNmUsuario(),
-                agendamento.getHorario(),
                 agendamento.getStatus(),
                 agendamento.getObservacoes(),
                 agendamento.getDataAgendamento()

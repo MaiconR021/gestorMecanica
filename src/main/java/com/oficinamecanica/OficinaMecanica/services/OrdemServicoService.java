@@ -36,7 +36,6 @@ public class OrdemServicoService {
 
         Veiculo veiculo = veiculoRepository.findById(dto.cdVeiculo())
                 .orElseThrow(() -> new RuntimeException("Veículo não encontrado"));
-
         Usuario mecanico = usuarioRepository.findById(dto.cdUsuario())
                 .orElseThrow(() -> new RuntimeException("Mecânico não encontrado"));
 
@@ -96,7 +95,6 @@ public class OrdemServicoService {
             if (itemDTO.cdServico() != null) {
                 Servico servico = servicoRepository.findById(itemDTO.cdServico())
                         .orElseThrow(() -> new RuntimeException("Serviço não encontrado"));
-
                 item.setServico(servico);
                 item.setVlUnitario(servico.getVlServico());
                 item.setVlTotal(servico.getVlServico() * itemDTO.quantidade());
@@ -112,7 +110,6 @@ public class OrdemServicoService {
 
     @Transactional(readOnly = true)
     public OrdemServicoResponseDTO buscarPorId(Integer id) {
-        // ✅ USAR FETCH JOIN PARA BUSCAR OS ITENS
         OrdemServico ordem = ordemServicoRepository.findByIdWithItens(id);
         if (ordem == null) {
             throw new RuntimeException("Ordem de serviço não encontrada");
@@ -138,7 +135,6 @@ public class OrdemServicoService {
     public OrdemServicoResponseDTO aprovarOrcamento(Integer id) {
         OrdemServico ordem = ordemServicoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Ordem de serviço não encontrada"));
-
         if (ordem.getTipoServico() != TipoServico.ORCAMENTO) {
             throw new RuntimeException("Apenas orçamentos podem ser aprovados");
         }
@@ -158,10 +154,28 @@ public class OrdemServicoService {
                 produtoRepository.save(produto);
             }
         }
-
         OrdemServico atualizada = ordemServicoRepository.save(ordem);
         return converterParaDTO(atualizada);
     }
+
+    //>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+    /*
+    @Transactional
+    public OrdemServicoResponseDTO concluir(Integer id, String formaPagamento) {
+        OrdemServico ordem = ordemServicoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Ordem de serviço não encontrada"));
+
+        ordem.setStatusOrdemServico(StatusOrdemServico.CONCLUIDA);
+        ordem.setDataFechamento(LocalDateTime.now());
+
+        OrdemServico concluida = ordemServicoRepository.save(ordem);
+
+        gerarFaturamento(concluida, formaPagamento);
+
+        return converterParaDTO(concluida);
+    }
+
+     */
 
     @Transactional
     public OrdemServicoResponseDTO concluir(Integer id, String formaPagamento) {
@@ -177,6 +191,8 @@ public class OrdemServicoService {
 
         return converterParaDTO(concluida);
     }
+
+    //>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
     @Transactional
     public void gerarFaturamento(OrdemServico ordem, String formaPagamento) {
